@@ -4,27 +4,136 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>國營職員每日練習｜第 2 天</title>
 <style>
-:root{font-family:system-ui,"Microsoft JhengHei",sans-serif;color:#142236;background:#eff4f7;line-height:1.65;color-scheme:light}
-*{box-sizing:border-box}body{margin:0}main{max-width:910px;margin:auto;padding:32px 20px 18px}
-h1,h2{line-height:1.25}h1{font-size:clamp(1.65rem,4vw,2.35rem);margin:0}h2{margin:0;font-size:1.45rem}
-p{margin:.6em 0}header p,.muted{color:#485b6b}nav,.actions{display:flex;gap:8px;flex-wrap:wrap}
-nav{margin:20px 0 18px}button{font:inherit;color:#173347;background:white;border:1px solid #b3c2cc;border-radius:9px;padding:8px 14px;cursor:pointer}
-button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #437caa;outline-offset:3px}
-nav button[aria-pressed=true],.primary{background:#16514d;color:white;border-color:#16514d}
-.toolbar{position:sticky;top:0;z-index:1;background:#eff4f7;padding:10px 0 12px;border-bottom:1px solid #c8d4db}
-#progress{margin:5px 0 9px;font-variant-numeric:tabular-nums}.actions button{min-height:43px}
-fieldset{min-width:0;background:#fff;border:1px solid #ccd7df;border-radius:12px;padding:14px;margin:27px 0}
-legend{font-weight:650;padding:0 5px;max-width:100%;overflow-wrap:anywhere}
-label{display:flex;gap:10px;align-items:baseline;padding:8px 10px;border:1px solid #d5dfe5;border-radius:8px;margin:6px 0;cursor:pointer}
-label:has(input:checked){background:#e4f2ed;border-color:#20746a;color:#153d39}
-input{accent-color:#16514d;flex:none;margin:0}label b{min-width:1em}
-#export{padding:14px 0 3px}textarea{width:100%;min-height:8em;font:inherit;border-radius:8px;padding:8px;border:1px solid #8195a4}
-footer{border-top:1px solid #c8d4db;padding-top:15px;font-size:.92rem}a{color:#134e75}
-@media(max-width:530px){main{padding:20px 12px}.toolbar{position:static}nav,.actions{gap:5px}button{padding:7px 10px}}
-.passage{background:#e1efeb;border-left:4px solid #20746a;padding:14px;border-radius:5px;margin-top:28px}
-label{min-height:44px}button{min-height:44px}
-.transfer{margin-top:8px}.transfer summary{cursor:pointer;color:#134e75}.transfer .actions{margin-top:8px}
-footer summary{cursor:pointer;color:#134e75}
+:root {
+  font-family: system-ui, "Microsoft JhengHei", sans-serif;
+  color: #142236;
+  background: #eff4f7;
+  line-height: 1.6;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main {
+  max-inline-size: 60rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 2rem) clamp(.75rem, 2.5vw, 1.25rem);
+}
+h1 { font-size: clamp(1.65rem, 4vw, 2.25rem); line-height: 1.2; margin: 0; }
+p { margin: .5em 0; }
+a, summary { color: #134e75; }
+summary { cursor: pointer; }
+.muted { color: #485b6b; }
+nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr));
+  gap: .5rem;
+  margin-block: 1rem .75rem;
+}
+button {
+  min-block-size: 44px;
+  padding: .4rem .55rem;
+  border: 1px solid #b3c2cc;
+  border-radius: .55rem;
+  background: white;
+  color: #173347;
+  font: inherit;
+  cursor: pointer;
+}
+nav button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: .9rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.subject-count, #progress, .question-number { font-variant-numeric: tabular-nums; }
+.subject-count { font-size: .85em; }
+nav button[aria-pressed="true"], .primary {
+  color: white;
+  background: #16514d;
+  border-color: #16514d;
+}
+:where(button, a, summary, textarea):focus-visible, .option:has(input:focus-visible) {
+  outline: 3px solid #437caa;
+  outline-offset: 2px;
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .75rem;
+  padding-block: .25rem .75rem;
+  border-bottom: 1px solid #c8d4db;
+}
+#progress { margin: 0; }
+#storage-status, #export, .transfer[open] { flex: 1 0 100%; }
+.actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.transfer .actions { margin-top: .4rem; }
+#export { min-inline-size: 0; }
+textarea {
+  inline-size: 100%;
+  min-block-size: 8em;
+  padding: .5rem;
+  border: 1px solid #8195a4;
+  border-radius: .5rem;
+  font: inherit;
+  resize: vertical;
+}
+#questions { display: grid; gap: 1rem; padding-block: 1rem; }
+.question, .passage {
+  min-inline-size: 0;
+  padding: clamp(.75rem, 2vw, 1.125rem);
+  border: 1px solid #ccd7df;
+  border-radius: .75rem;
+  background: white;
+}
+.question-title {
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr);
+  gap: .65rem;
+  margin: 0 0 .75rem;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.question-number { color: #16514d; }
+.options { display: grid; gap: .375rem; }
+.option {
+  display: grid;
+  grid-template-columns: 1rem 1.3em minmax(0, 1fr);
+  align-items: start;
+  gap: .45rem;
+  min-block-size: 44px;
+  padding: .55rem .65rem;
+  border: 1px solid #d5dfe5;
+  border-radius: .5rem;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.option:has(input:checked) {
+  background: #e4f2ed;
+  border-color: #20746a;
+  color: #153d39;
+}
+.option input {
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin: .28em 0 0;
+  accent-color: #16514d;
+}
+.passage {
+  margin: 0;
+  border-inline-start: .25rem solid #20746a;
+  background: #e1efeb;
+  overflow-wrap: anywhere;
+}
+footer { border-top: 1px solid #c8d4db; padding-top: .75rem; font-size: .92rem; }
+@media (max-width: 35rem) {
+  .toolbar > .actions { flex-basis: 100%; }
+}
 </style>
 </head>
 <body><main>
@@ -79,7 +188,7 @@ function countAnswered(subject) {
 
 function updateProgress() {
   tabs.forEach((tab, i) => {
-    tab.textContent = subjects[i].title + " " + countAnswered(i) + "/20";
+    tab.querySelector(".subject-count").textContent = countAnswered(i) + "/20";
   });
   const total = subjects.reduce((sum, _, i) => sum + countAnswered(i), 0);
   element("progress").textContent = "已答 " + total + "/100";
@@ -99,18 +208,32 @@ function renderSubject(index) {
       passage.textContent = passages[i + 1];
       questions.append(passage);
     }
-    const group = document.createElement("fieldset");
-    const legend = document.createElement("legend");
-    legend.textContent = questionNumber(i) + "｜" + prompt;
-    group.append(legend);
+    const group = document.createElement("div");
+    const title = document.createElement("h2");
+    const number = document.createElement("span");
+    const stem = document.createElement("span");
+    const choices = document.createElement("div");
+    group.className = "question";
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-labelledby", "question-" + i);
+    title.id = "question-" + i;
+    title.className = "question-title";
+    number.className = "question-number";
+    number.textContent = questionNumber(i) + " ";
+    stem.textContent = prompt;
+    title.append(number, stem);
+    choices.className = "options";
+    group.append(title, choices);
     if (subjects[index].title === "英文") {
       group.lang = "en";
-      if (i >= 15) legend.lang = "zh-Hant-TW";
+      if (i >= 15) stem.lang = "zh-Hant-TW";
     }
     options.forEach((option, j) => {
       const label = document.createElement("label");
       const radio = document.createElement("input");
       const letter = document.createElement("b");
+      const optionText = document.createElement("span");
+      label.className = "option";
       radio.type = "radio";
       radio.name = "answer-" + i;
       radio.value = letters[j];
@@ -124,9 +247,10 @@ function renderSubject(index) {
         element("export").hidden = true;
         updateProgress();
       });
-      letter.textContent = letters[j] + ".";
-      label.append(radio, letter, document.createTextNode(option));
-      group.append(label);
+      letter.textContent = letters[j] + ". ";
+      optionText.textContent = option;
+      label.append(radio, letter, optionText);
+      choices.append(label);
     });
     questions.append(group);
   });
@@ -157,9 +281,12 @@ async function copyAnswers(indices) {
   }
 }
 
-subjects.forEach((_, index) => {
+subjects.forEach(({ title }, index) => {
   const button = document.createElement("button");
+  const count = document.createElement("span");
   button.type = "button";
+  count.className = "subject-count";
+  button.append(document.createTextNode(title + " "), count);
   button.addEventListener("click", () => renderSubject(index));
   tabs.push(button);
   element("subjects").append(button);
